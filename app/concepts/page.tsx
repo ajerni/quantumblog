@@ -24,9 +24,9 @@ async function ConceptIndex() {
     <div>
       <h1 className="text-4xl">Concept map</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8">
-        Twelve cards for reading the news without linear algebra. A story on the front page only
-        links here. The tagger cannot invent a new card. If a week needs a missing idea, it files
-        a private suggestion and waits for a person to write it.
+        The words a Saturday story depends on, each on its own page. Start at the qubit, or open
+        whichever card a story links to. Gates and circuits are separate: a gate is one step, a
+        circuit is the whole program.
       </p>
       <ol className="mt-8 divide-y divide-line border-y border-line">
         {(concepts ?? []).map((concept) => (

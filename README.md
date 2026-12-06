@@ -15,7 +15,7 @@ npm run bucket
 npm run dev
 ```
 
-`npm run db:apply` runs [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) against `https://supabase.wineagent.ch` using the service role. That creates the tables, the row level security, and the twelve concept cards.
+`npm run db:apply` runs [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) against `https://supabase.wineagent.ch` using the service role. That creates the tables, the row level security, and the concept cards. Running it again refreshes the card text.
 
 `npm run bucket` creates the private MinIO bucket `quantumblog` at `https://s3.wineagent.ch`. Leave `S3_REGION=us-east-1`. MinIO ignores the region, and the S3 client still requires one.
 

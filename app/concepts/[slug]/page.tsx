@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ConceptFigure } from "@/components/concept-figure";
 import { getConcept } from "@/lib/data";
 
 export default function ConceptPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,12 +35,13 @@ async function ConceptCard({ params }: { params: Promise<{ slug: string }> }) {
           ))}
         </p>
       ) : null}
-      <Section title="An analogy">{concept.analogy}</Section>
-      <Section title="In the news">{concept.inTheNews}</Section>
-      <Section title="What this is not">{concept.notThis}</Section>
+      <ConceptFigure slug={concept.slug} />
+      <Section title="In plain terms">{concept.analogy}</Section>
+      <Section title="In a headline">{concept.inTheNews}</Section>
+      <Section title="Easy to misread">{concept.notThis}</Section>
       <details className="mt-8 border-t border-line pt-4">
-        <summary className="cursor-pointer text-lg">Later, the math</summary>
-        <p className="mt-3 leading-7">{concept.mathLater}</p>
+        <summary className="cursor-pointer text-lg">The arithmetic, if you want it</summary>
+        <Prose text={concept.mathLater} />
       </details>
     </article>
   );
@@ -49,7 +51,19 @@ function Section({ title, children }: { title: string; children: string }) {
   return (
     <section className="mt-8">
       <h2 className="text-2xl">{title}</h2>
-      <p className="mt-2 text-lg leading-8">{children}</p>
+      <Prose text={children} />
     </section>
+  );
+}
+
+function Prose({ text }: { text: string }) {
+  return (
+    <div className="mt-2 space-y-4">
+      {text.split(/\n\n+/).map((paragraph) => (
+        <p key={paragraph} className="text-lg leading-8">
+          {paragraph}
+        </p>
+      ))}
+    </div>
   );
 }
