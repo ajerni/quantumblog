@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import type { Concept, Story, Suggestion } from "@/lib/data";
 import { getConcepts, getDraftIssue, getOpenSuggestions } from "@/lib/data";
 import { siteConfigured } from "@/lib/env";
@@ -21,6 +22,7 @@ export default function ReviewPage({
 }
 
 async function Review({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  await io();
   const { error } = await searchParams;
   if (!siteConfigured()) {
     return (
