@@ -1,0 +1,84 @@
+{
+  "name": "Quantum Weekly Saturday",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 6"
+            }
+          ]
+        }
+      },
+      "id": "8d5a1c2e-6b7f-4a1e-9c3d-111111111111",
+      "name": "Saturday 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {},
+      "id": "8d5a1c2e-6b7f-4a1e-9c3d-222222222222",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 520]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://PUBLIC_HOST/api/ingest",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-ingest-secret",
+              "value": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8d5a1c2e-6b7f-4a1e-9c3d-333333333333",
+      "name": "Start draft run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 400],
+      "notes": "Calls the repo pipeline: three Exa searches (known outlets, open industry, publication), dedupe, OpenRouter brief, closed-set tags, draft issue, raw snapshot in MinIO. Queries, domains, prompt, and rubric live in editorial/."
+    }
+  ],
+  "connections": {
+    "Saturday 07:00": {
+      "main": [
+        [
+          {
+            "node": "Start draft run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Start draft run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Europe/Zurich",
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

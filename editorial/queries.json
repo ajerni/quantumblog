@@ -1,0 +1,23 @@
+[
+  {
+    "id": "known-outlets",
+    "category": "news",
+    "useDomains": true,
+    "numResults": 10,
+    "query": "Quantum computing industry news from the past week: a chip, a funding round, a customer, cloud access, or a government program."
+  },
+  {
+    "id": "open-industry",
+    "category": "news",
+    "useDomains": false,
+    "numResults": 10,
+    "query": "Quantum computing company, lab, or policy news from the past week that names a concrete action."
+  },
+  {
+    "id": "research",
+    "category": "publication",
+    "useDomains": false,
+    "numResults": 10,
+    "query": "A quantum computing research result a non-specialist can retell: an error-correction milestone, a hardware benchmark, or a demonstrated algorithm."
+  }
+]

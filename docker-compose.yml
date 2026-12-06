@@ -1,0 +1,19 @@
+services:
+  quantumblog:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - alnetwork
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=alnetwork
+      - traefik.http.routers.quantumblog.rule=Host(`${PUBLIC_HOST}`)
+      - traefik.http.routers.quantumblog.entrypoints=websecure
+      - traefik.http.routers.quantumblog.tls=true
+      - traefik.http.routers.quantumblog.tls.certresolver=lets-encrypt
+      - traefik.http.services.quantumblog.loadbalancer.server.port=3000
+
+networks:
+  alnetwork:
+    external: true
