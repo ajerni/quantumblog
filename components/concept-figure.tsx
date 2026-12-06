@@ -92,16 +92,16 @@ export function ConceptFigure({ slug }: { slug: string }) {
       );
     case "measurement":
       return (
-        <Frame caption="One answer comes out. The other possibility is not left behind for a second look.">
+        <Frame caption="One reading gives one bit. Only many runs (shots) reveal the odds the state carried.">
           <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
             <Panel title="Before">
-              <p>Weights for both answers are still in play.</p>
-              <p className="mt-2 font-mono text-muted">0 ······· 1 ··</p>
+              <p>Both answers still possible.</p>
+              <p className="mt-2 font-mono text-muted">70% → 0, 30% → 1</p>
             </Panel>
-            <p className="text-center text-sm text-muted">ask</p>
+            <p className="text-center text-sm text-muted">read</p>
             <Panel title="After">
               <p>A single bit, for example 0.</p>
-              <p className="mt-2 text-muted">Prepare again if you need the state.</p>
+              <p className="mt-2 text-muted">The qubit is now simply 0.</p>
             </Panel>
           </div>
         </Frame>
@@ -117,12 +117,12 @@ export function ConceptFigure({ slug }: { slug: string }) {
             </Panel>
             <Panel title="H">
               <p className="font-mono">0 → even odds</p>
-              <p className="font-mono">1 → even odds</p>
-              <p className="mt-2 text-muted">Open a definite value into both answers.</p>
+              <p className="font-mono">H twice → 0</p>
+              <p className="mt-2 text-muted">Even odds, yet fully reversible. Not a coin toss.</p>
             </Panel>
             <Panel title="CNOT">
-              <p>Control on top, target below.</p>
-              <p className="mt-2 text-muted">Flip the target when the control would read 1. This links the two qubits.</p>
+              <p>A control and a target.</p>
+              <p className="mt-2 text-muted">Flips the target if the control is 1. With the control in superposition, it creates entanglement.</p>
             </Panel>
           </div>
         </Frame>
@@ -155,7 +155,7 @@ export function ConceptFigure({ slug }: { slug: string }) {
       );
     case "noise":
       return (
-        <Frame caption="The written answer was 001. Most runs land there. The misses are the noise, and the job's result is the whole pile, not one shot.">
+        <Frame caption="This circuit should give 001 every time. On a noisy machine most runs do, and the rest land elsewhere. The right answer still stands out, until errors become too frequent.">
           <p className="text-sm text-muted">Twenty runs of the same circuit</p>
           <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
             {["001", "001", "001", "011", "001", "001", "000", "001", "001", "001", "101", "001", "001", "001", "011", "001", "001", "001", "000", "001"].map(
@@ -177,7 +177,7 @@ export function ConceptFigure({ slug }: { slug: string }) {
       );
     case "error-correction":
       return (
-        <Frame caption="The extra qubits are overhead. They exist so the checks can catch a flip without opening the value you are trying to keep.">
+        <Frame caption="A small example: nine physical qubits holding one logical qubit. The checks report where something went wrong, not what the stored value is. Practical codes use many more qubits.">
           <div className="grid items-center gap-4 sm:grid-cols-[auto_auto_1fr]">
             <div>
               <div className="grid w-fit grid-cols-3 gap-1" aria-hidden="true">
@@ -196,19 +196,22 @@ export function ConceptFigure({ slug }: { slug: string }) {
       );
     case "machines":
       return (
-        <Frame caption="Same word, four instruments. A qubit count on one line does not translate to a qubit count on another.">
+        <Frame caption="Same word, different machines. A qubit count in one family does not translate to a qubit count in another.">
           <div className="grid gap-3 sm:grid-cols-2">
             <Panel title="Superconducting">
-              <p>Fast electronic circuits, extremely cold, noisy. IBM, Google.</p>
+              <p>Electrical circuits near absolute zero. Very fast gates, short-lived qubits. IBM, Google.</p>
             </Panel>
             <Panel title="Trapped ions">
-              <p>Atoms held in electromagnetic traps. Slower steps, calmer qubits. Quantinuum, IonQ.</p>
+              <p>Charged atoms in a vacuum. Slower, very accurate, every qubit can reach every other. Quantinuum, IonQ.</p>
             </Panel>
             <Panel title="Neutral atoms">
-              <p>Atoms parked in a grid of light and moved to interact.</p>
+              <p>Atoms held by laser beams in large, rearrangeable grids. QuEra, Pasqal.</p>
             </Panel>
             <Panel title="Photons">
-              <p>Particles of light. A different set of engineering problems, sometimes at room temperature.</p>
+              <p>Particles of light. The light needs no deep cooling; the detectors usually do. PsiQuantum, Xanadu.</p>
+            </Panel>
+            <Panel title="Earlier stage">
+              <p>Silicon spin qubits (Intel) and topological qubits (Microsoft), still being proven.</p>
             </Panel>
           </div>
         </Frame>
@@ -271,13 +274,13 @@ export function ConceptFigure({ slug }: { slug: string }) {
       );
     case "math-later":
       return (
-        <Frame caption="One list for the whole device. Here a two-qubit pair puts its weight on 00 and 11, and none on the mixed outcomes. That single list is how entanglement fits the same notation.">
-          <div className="grid grid-cols-4 gap-2 text-center text-sm" aria-label="Four weights labeled 00, 01, 10, and 11">
+        <Frame caption="Two qubits mean a list of four entries. In this entangled pair, half the chance sits on 00 and half on 11, and none on the mixed outcomes. The list cannot be split into one list per qubit.">
+          <div className="grid grid-cols-4 gap-2 text-center text-sm" aria-label="Chances for the outcomes 00, 01, 10, and 11 of a Bell pair">
             {[
-              ["00", "shared", true],
-              ["01", "none", false],
-              ["10", "none", false],
-              ["11", "shared", true],
+              ["00", "50%", true],
+              ["01", "0%", false],
+              ["10", "0%", false],
+              ["11", "50%", true],
             ].map(([label, amount, on]) => (
               <div key={String(label)} className="border border-line bg-background px-2 py-3">
                 <p className="font-mono">{label}</p>
